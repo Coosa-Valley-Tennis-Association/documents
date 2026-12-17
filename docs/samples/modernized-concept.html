@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coosa Valley Tennis Association — Modernized Concept</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--foreground, #18181b);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: 13.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .cvta-app {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    --brand: #a31c24;
+    --brand-dark: #7d141b;
+    --brand-soft: color-mix(in srgb, #a31c24 12%, transparent);
+    --court: #1f6f50;
+    --court-soft: color-mix(in srgb, #1f6f50 14%, transparent);
+    --usta: #1d5fa7;
+    --usta-soft: color-mix(in srgb, #1d5fa7 15%, transparent);
+    --gold: #b45309;
+    --gold-soft: color-mix(in srgb, #d97706 16%, transparent);
+    --surface: var(--card, #ffffff);
+    --surface-2: var(--secondary, #f4f4f5);
+    --line: var(--border, #e4e4e7);
+    --ink: var(--foreground, #18181b);
+    --ink-muted: var(--muted-foreground, #52525b);
+    --rad: var(--radius, 10px);
+  }
+
+  /* --- Top Utility Strip --- */
+  .util-bar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+  .util-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .weather-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .weather-sub {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .status-btn {
+    appearance: none;
+    border: 1px solid color-mix(in srgb, var(--court) 38%, transparent);
+    background: var(--court-soft);
+    color: var(--court);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.15s ease;
+  }
+  .status-btn:hover { opacity: 0.85; }
+  .status-btn.delay {
+    border-color: color-mix(in srgb, #dc2626 40%, transparent);
+    background: color-mix(in srgb, #dc2626 14%, transparent);
+    color: #ef4444;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .util-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .util-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--ink-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .util-link:hover { color: var(--brand); }
+  .util-link.usta-pill {
+    background: var(--usta-soft);
+    color: var(--usta);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  /* Optional Rain Alert Banner */
+  .alert-banner {
+    display: none;
+    background: color-mix(in srgb, #dc2626 14%, var(--surface));
+    border: 1px solid color-mix(in srgb, #dc2626 40%, transparent);
+    border-radius: var(--rad);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .alert-banner.visible { display: flex; }
+  .alert-banner strong { color: #ef4444; }
+
+  /* --- Main Header --- */
+  .site-header {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand-text span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-brand {
+    background: var(--brand);
+    color: #ffffff;
+  }
+  .btn-brand:hover { background: var(--brand-dark); }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+  .btn-white {
+    background: #ffffff;
+    color: #18181b;
+  }
+  .btn-white:hover { opacity: 0.92; }
+  .btn-outline-white {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .btn-outline-white:hover { background: rgba(255, 255, 255, 0.24); }
+  .btn-sm {
+    font-size: 11.5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  /* Nav Bar */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-tab:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .nav-tab.active {
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  /* --- Views --- */
+  .view-panel { display: none; flex-direction: column; gap: 12px; }
+  .view-panel.active { display: flex; }
+
+  /* --- Hero Banner --- */
+  .hero {
+    position: relative;
+    border-radius: var(--rad);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 210px;
+    display: flex;
+    align-items: flex-end;
+    background: #14261c;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(16, 18, 22, 0.88) 0%, rgba(16, 18, 22, 0.62) 56%, rgba(16, 18, 22, 0.25) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 18px 20px;
+    max-width: 520px;
+    color: #ffffff;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(163, 28, 36, 0.9);
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .hero-content h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .hero-content p {
+    margin: 0 0 13px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* --- Quick Action Strip --- */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .quick-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 11px 12px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: var(--ink);
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .quick-tile:hover {
+    border-color: var(--brand);
+    transform: translateY(-1px);
+  }
+  .quick-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .quick-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .quick-arrow { color: var(--brand); font-weight: 800; }
+
+  /* --- 2-Column Main Portal Grid (Modernized 2015 Layout) --- */
+  .portal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* Card Base */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-head h3 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .accent-bar {
+    width: 4px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--brand);
+    display: inline-block;
+  }
+  .meta-tag {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Featured News / Recruiting Card */
+  .news-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .news-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  .news-feature {
+    display: grid;
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .news-thumb {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+  }
+  .news-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .news-body {
+    margin: 0 0 7px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .news-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Pill Badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .pill-usta { background: var(--usta-soft); color: var(--usta); }
+  .pill-cvta { background: var(--brand-soft); color: var(--brand); }
+  .pill-beginner { background: var(--court-soft); color: var(--court); }
+  .pill-social { background: var(--gold-soft); color: var(--gold); }
+  .pill-open { background: var(--court-soft); color: var(--court); }
+  .pill-soon { background: var(--gold-soft); color: var(--gold); }
+
+  /* Ways to Play Grid */
+  .ways-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .way-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 11px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink);
+    transition: border-color 0.15s ease;
+  }
+  .way-box:hover { border-color: var(--brand); }
+  .way-box strong {
+    display: block;
+    font-size: 12.5px;
+    margin-bottom: 2px;
+  }
+  .way-box span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  /* --- Unified Tennis Calendar Rail (2015 Signature Modernized) --- */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--ink-muted); }
+  .chip.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .cal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cal-item {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: var(--surface-2);
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+  .cal-item:hover { border-color: var(--line); }
+  .cal-row {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 7px 9px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font: inherit;
+  }
+  .cal-date {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cal-name {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-detail {
+    display: none;
+    padding: 0 9px 9px 60px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .cal-item.expanded .cal-detail { display: block; }
+  .cal-item.expanded { border-color: var(--brand); }
+
+  .cal-footer {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .text-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--brand);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Stay Up to Date Box */
+  .subscribe-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--ink);
+    outline: none;
+  }
+  .input:focus { border-color: var(--brand); }
+  .sub-feedback {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--court);
+    font-weight: 600;
+    min-height: 16px;
+  }
+
+  /* --- Data Tables (Ratings & Schedules) --- */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    background: var(--surface-2);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  .rating-badge {
+    display: inline-block;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .low-tag {
+    margin-left: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--usta);
+    background: var(--usta-soft);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Tournament Cards */
+  .tourn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tourn-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tourn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tourn-card h4 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .tourn-meta {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* New Players Bundle */
+  .bundle-hero {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .bundle-img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .perks-list {
+    margin: 8px 0 12px;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .perks-list li { margin-bottom: 3px; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .step-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+  .step-box strong { display: block; font-size: 12px; margin-bottom: 2px; }
+  .step-box span { font-size: 11px; color: var(--ink-muted); }
+
+  /* Footer */
+  .site-footer {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 659px) {
+    .portal-grid { grid-template-columns: 1fr; }
+    .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .news-feature { grid-template-columns: 1fr; }
+    .news-thumb { height: 140px; }
+    .tourn-grid { grid-template-columns: 1fr; }
+    .bundle-hero { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="cvta-app">
+
+  <!-- 1. TOP UTILITY STRIP -->
+  <div class="util-bar">
+    <div class="util-left">
+      <span class="weather-chip">
+        ☀ Rome, GA · 72°F
+        <span class="weather-sub">Clear · 0% rain</span>
+      </span>
+      <button id="courtStatusBtn" class="status-btn" type="button" title="Click to preview rain delay toggle">
+        <span class="status-dot"></span>
+        <span id="courtStatusText">RTC &amp; Local Courts: OPEN</span>
+      </button>
+    </div>
+    <div class="util-links">
+      <button class="util-link" type="button" data-goto="ratings">Ratings Lookup</button>
+      <button class="util-link" type="button" data-goto="leagues">2026 Schedule</button>
+      <button class="util-link" type="button" data-goto="tournaments">Tournaments</button>
+      <a class="util-link usta-pill" href="https://tennislink.usta.com" target="_blank" rel="noopener">TennisLink ↗</a>
+    </div>
+  </div>
+
+  <!-- Optional Rain Delay Demo Banner (toggled via Court Status pill) -->
+  <div id="rainBanner" class="alert-banner">
+    <div>
+      <strong>Weather Alert (Demo):</strong> Outdoor matches at Rome Tennis Center &amp; Etowah Park delayed 45 min due to passing showers. Indoor backup courts active—check with your captain.
+    </div>
+    <button id="dismissAlertBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+  </div>
+
+  <!-- 2. MAIN HEADER & NAVIGATION -->
+  <header class="site-header">
+    <div class="header-top">
+      <button class="brand-lockup" type="button" data-goto="home">
+        <!-- Custom SVG Clocktower Emblem honoring the 2015 CVTA Logo -->
+        <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="9" fill="#a31c24"/>
+          <path d="M22 6L16 14H28L22 6Z" fill="#ffffff"/>
+          <rect x="17" y="14" width="10" height="19" rx="1.5" fill="#ffffff"/>
+          <circle cx="22" cy="20" r="3.4" fill="#a31c24"/>
+          <path d="M22 18V20.2L23.5 21.2" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M13 35H31" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="32.5" cy="11.5" r="3.5" fill="#d9f99d"/>
+          <path d="M30.2 9.4C31.5 10.6 31.5 12.4 30.2 13.6" stroke="#a31c24" stroke-width="0.9" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Coosa Valley Tennis Association</h1>
+          <span>Serving Floyd, Polk &amp; Chattooga Counties · USTA Georgia CTA</span>
+        </div>
+      </button>
+
+      <div class="header-cta">
+        <button class="btn btn-brand" type="button" data-goto="new-players">New to Tennis?</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <button class="nav-tab active" type="button" data-tab="home">Home</button>
+      <button class="nav-tab" type="button" data-tab="leagues">Leagues &amp; Schedule</button>
+      <button class="nav-tab" type="button" data-tab="ratings">Ratings &amp; Player Lookup</button>
+      <button class="nav-tab" type="button" data-tab="tournaments">Tournaments</button>
+      <button class="nav-tab" type="button" data-tab="new-players">New Players ($60)</button>
+    </nav>
+  </header>
+
+  <!-- ================= VIEW 1: HOME (MODERNIZED 2015 PORTAL) ================= -->
+  <section id="view-home" class="view-panel active">
+
+    <!-- Compact Photo Hero -->
+    <div class="hero">
+      <img class="hero-img" src="images/hero-courts.jpg" alt="Tennis players rallying on blue hard courts in Northwest Georgia" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Rome &amp; Northwest Georgia Tennis</span>
+        <h2>Find Your Court, Your League &amp; Your Next Match</h2>
+        <p>Fast access to USTA league schedules, player ratings, and local tournaments—plus welcoming beginner programs for every age.</p>
+        <div class="hero-actions">
+          <button class="btn btn-brand" type="button" data-goto="leagues">View 2026 Leagues</button>
+          <button class="btn btn-white" type="button" data-goto="new-players">Start Playing ($60 Bundle)</button>
+          <button class="btn btn-outline-white" type="button" data-goto="ratings">Lookup a Rating</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Tile Quick-Access Strip -->
+    <div class="quick-grid">
+      <button class="quick-tile" type="button" data-goto="leagues">
+        <span class="quick-title">League Schedule <span class="quick-arrow">→</span></span>
+        <span class="quick-sub">18+, 40+, 55+, Flex &amp; Social</span>
+      </button>
+      <button class="quick-tile" type="button" data-goto="ratings">
+        <span class="quick-title">Player Ratings <span class="quick-arrow">→</span></span>
+        <span class="quick-sub">Search NTRP &amp; 4.0 Low List</span>
+      </button>
+      <button class="quick-tile" type="button" data-goto="tournaments">
+        <span class="quick-title">Tournaments <span class="quick-arrow">→</span></span>
+        <span class="quick-sub">Local, Charity &amp; JTT Events</span>
+      </button>
+      <button class="quick-tile" type="button" data-goto="leagues" data-scroll="captains">
+        <span class="quick-title">Captain’s Corner <span class="quick-arrow">→</span></span>
+        <span class="quick-sub">Rules, Scores &amp; RTC Courts</span>
+      </button>
+    </div>
+
+    <!-- 2-Column Main Portal Body -->
+    <div class="portal-grid">
+      <!-- LEFT: News, Recruiting Highlight & Ways to Play -->
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="accent-bar"></span>Latest News &amp; Open Registrations</h3>
+            <span class="meta-tag">Updated Nov 2026</span>
+          </div>
+
+          <article class="news-item">
+            <div class="news-feature">
+              <img class="news-thumb" src="images/beginners-clinic.jpg" alt="Adult beginner tennis clinic" />
+              <div>
+                <div style="margin-bottom:4px; display:flex; gap:5px; flex-wrap:wrap;">
+                  <span class="pill pill-beginner">Beginner Recruiting</span>
+                  <span class="pill pill-open">Registration Open</span>
+                </div>
+                <h4 class="news-title">Tennis Apprentice: Learn the Game for Just $60</h4>
+                <p class="news-body">Includes 6 hours with a certified pro, a free racket, 1-year USTA membership, and your first league entry ($222 total value). Sessions at Rome Tennis Center &amp; Lawrence Preserve.</p>
+                <div class="news-foot">
+                  <span>Updated Nov 12, 2026</span>
+                  <button class="text-link" type="button" data-goto="new-players">See Session Dates →</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-item">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <span class="pill pill-usta">USTA Leagues</span>
+              <span class="pill pill-cvta">Announcement</span>
+            </div>
+            <h4 class="news-title">2026–2027 League Calendar &amp; Year-End Ratings Posted</h4>
+            <p class="news-body">Search the full CVTA player ratings list and 4.0 Low List right on our site—no more hunting through PDFs. Welcome to Sarah Cargle, our new Local League Coordinator!</p>
+            <div class="news-foot">
+              <span>Updated Nov 5, 2026 · Contact: llc@coosavalleytennis.com</span>
+              <button class="text-link" type="button" data-goto="ratings">Search Ratings →</button>
+            </div>
+          </article>
+
+          <article class="news-item">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <span class="pill pill-social">Community</span>
+            </div>
+            <h4 class="news-title">Adaptive Tennis Launching Spring 2027 + Captain of the Year</h4>
+            <p class="news-body">CVTA is partnering with Rome Tennis Center at Berry College to debut Adaptive Tennis. Volunteers and 2026 Captain of the Year nominations are open now.</p>
+            <div class="news-foot">
+              <span>Updated Oct 30, 2026</span>
+              <button class="text-link" type="button" data-goto="tournaments">Upcoming Events →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="accent-bar"></span>Ways to Play in Coosa Valley</h3>
+            <span class="meta-tag">All Ages &amp; Levels</span>
+          </div>
+          <div class="ways-grid">
+            <button class="way-box" type="button" data-goto="leagues">
+              <strong>USTA &amp; Flex Adult Leagues</strong>
+              <span>18+, 40+, 55+, Combo, Mixed &amp; River City Bank Flex play.</span>
+            </button>
+            <button class="way-box" type="button" data-goto="new-players">
+              <strong>Adult Beginners ($60)</strong>
+              <span>Tennis Apprentice &amp; Beverage South Social League (no rating impact).</span>
+            </button>
+            <button class="way-box" type="button" data-goto="tournaments">
+              <strong>Junior Tennis &amp; JTT</strong>
+              <span>Teach Me Tennis, JTT (10U–18U) &amp; $100 GTF Scholarships.</span>
+            </button>
+            <button class="way-box" type="button" data-goto="tournaments">
+              <strong>Local Courts &amp; Mixers</strong>
+              <span>RTC at Berry (57 courts), Downtown, Lawrence Preserve, Etowah &amp; Alto.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT RAIL: Unified Tennis Calendar (2015 Signature) + Stay Up to Date -->
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="accent-bar"></span>Tennis Calendar</h3>
+            <span class="meta-tag">Click item for details</span>
+          </div>
+
+          <div class="filter-row" id="calFilters">
+            <button class="chip active" type="button" data-cal="all">All</button>
+            <button class="chip" type="button" data-cal="league">Leagues</button>
+            <button class="chip" type="button" data-cal="tournament">Tournaments</button>
+            <button class="chip" type="button" data-cal="beginner">Beginner</button>
+            <button class="chip" type="button" data-cal="social">Social</button>
+          </div>
+
+          <ul class="cal-list" id="calList"></ul>
+
+          <div class="cal-footer">
+            <button class="text-link" type="button" data-goto="leagues">Full League Schedule</button>
+            <button class="text-link" type="button" data-goto="tournaments">All Tournaments →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="accent-bar"></span>Stay Up to Date</h3>
+            <span class="meta-tag">Email &amp; Text Alerts</span>
+          </div>
+          <p class="news-body" style="margin-bottom:0;">Get registration deadlines, league start dates, and rain-out updates—no spam, unsubscribe anytime.</p>
+          <form id="subscribeForm" class="subscribe-row">
+            <input id="subscribeInput" class="input" type="text" placeholder="Email or mobile #" aria-label="Email or mobile number" />
+            <button class="btn btn-brand btn-sm" type="submit">Join</button>
+          </form>
+          <div id="subFeedback" class="sub-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 2: LEAGUES & SCHEDULE ================= -->
+  <section id="view-leagues" class="view-panel">
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="accent-bar"></span>2026 CVTA League Schedule</h3>
+        <span class="meta-tag">Matches start 6:30 PM unless noted</span>
+      </div>
+      <div class="toolbar" id="leagueFilters">
+        <button class="chip active" type="button" data-lfilter="all">All Leagues</button>
+        <button class="chip" type="button" data-lfilter="open">Open / Active</button>
+        <button class="chip" type="button" data-lfilter="usta">USTA NTRP</button>
+        <button class="chip" type="button" data-lfilter="flex">Flex &amp; Social</button>
+        <button class="chip" type="button" data-lfilter="morning">Morning</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>League / Division</th>
+              <th>Dates</th>
+              <th>Play Nights / Days</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leagueTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="captainsBox">
+      <div class="card-head">
+        <h3><span class="accent-bar"></span>Captain’s Corner &amp; Rules Quick Links</h3>
+        <span class="meta-tag">RTC Court Booking: 706-236-4490</span>
+      </div>
+      <div class="quick-grid">
+        <div class="step-box">
+          <strong>Enter Scores / Standings</strong>
+          <span>Direct jump to USTA TennisLink team management &amp; score entry.</span>
+        </div>
+        <div class="step-box">
+          <strong>CVTA Local Rules</strong>
+          <span>Rainout policies, default procedures &amp; championship wild card rules.</span>
+        </div>
+        <div class="step-box">
+          <strong>Friend at Court &amp; The Code</strong>
+          <span>Current USTA regulations and unofficial match etiquette reference.</span>
+        </div>
+        <div class="step-box">
+          <strong>Local League Coordinator</strong>
+          <span>Sarah Cargle · llc@coosavalleytennis.com · Team matching help.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 3: RATINGS & PLAYER LOOKUP ================= -->
+  <section id="view-ratings" class="view-panel">
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="accent-bar"></span>CVTA Player Ratings &amp; Lookup</h3>
+        <span class="meta-tag">Replaces static PDF · Sample data preview</span>
+      </div>
+
+      <div class="toolbar">
+        <input id="playerSearch" class="input" type="search" placeholder="Search player name (e.g., Carter, Patel, Dawson)..." style="max-width:290px;" />
+        <div class="filter-row" id="levelFilters" style="margin:0;">
+          <button class="chip active" type="button" data-level="all">All Levels</button>
+          <button class="chip" type="button" data-level="3.0">3.0</button>
+          <button class="chip" type="button" data-level="3.5">3.5</button>
+          <button class="chip" type="button" data-level="4.0">4.0</button>
+          <button class="chip" type="button" data-level="4.0-low">4.0 Low List</button>
+          <button class="chip" type="button" data-level="4.5">4.5</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Player Name</th>
+              <th>City</th>
+              <th>Division</th>
+              <th>Year-End NTRP</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody id="ratingsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="cal-footer" style="margin-top:12px;">
+        <span class="meta-tag" id="ratingsCount">Showing 10 sample CVTA players</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-ghost btn-sm" href="https://tennislink.usta.com/Leagues/Common/Default.aspx" target="_blank" rel="noopener">Official USTA NTRP Search ↗</a>
+          <a class="btn btn-brand btn-sm" href="https://tennislink.usta.com" target="_blank" rel="noopener">Appeal Rating on TennisLink ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 4: TOURNAMENTS ================= -->
+  <section id="view-tournaments" class="view-panel">
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="accent-bar"></span>Tournaments &amp; Special Events</h3>
+        <span class="meta-tag">Dedicated hub missing on current site</span>
+      </div>
+      <div class="toolbar" id="tournFilters">
+        <button class="chip active" type="button" data-tfilter="all">All Events</button>
+        <button class="chip" type="button" data-tfilter="usta">USTA / Qualifier</button>
+        <button class="chip" type="button" data-tfilter="charity">Charity &amp; Social</button>
+        <button class="chip" type="button" data-tfilter="junior">Junior</button>
+      </div>
+      <div class="tourn-grid" id="tournGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 5: NEW PLAYERS (RECRUITING) ================= -->
+  <section id="view-new-players" class="view-panel">
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="accent-bar"></span>Tennis Apprentice — Everything You Need to Start ($60)</h3>
+        <span class="pill pill-beginner">$222 Value</span>
+      </div>
+      <div class="bundle-hero">
+        <img class="bundle-img" src="images/beginners-clinic.jpg" alt="Beginner adults enjoying a Tennis Apprentice lesson" />
+        <div>
+          <p class="news-body" style="margin-top:0;">Never played USTA tennis before? Our flagship beginner program pairs you with a local teaching pro and transitions you smoothly into your first social or entry-level league.</p>
+          <ul class="perks-list">
+            <li><strong>6 hours of group instruction</strong> with a certified Tennis Pro ($120 value)</li>
+            <li><strong>Free brand-new tennis racket</strong> ($30 value)</li>
+            <li><strong>1-year USTA membership</strong> ($44 value) + <strong>First USTA League entry</strong> ($28 value)</li>
+          </ul>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-brand" type="button" id="registerDemoBtn">Register for Next Session</button>
+            <button class="btn btn-ghost" type="button" data-goto="leagues">Compare Adult Leagues</button>
+          </div>
+          <div id="regFeedback" class="sub-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="accent-bar"></span>4 Simple Steps to Join Any CVTA League</h3>
+        <span class="meta-tag">Questions? llc@coosavalleytennis.com</span>
+      </div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <strong>Create USTA Account</strong>
+          <span>Free online setup in 2 minutes at USTA.com.</span>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <strong>Get Membership</strong>
+          <span>Included free with Tennis Apprentice, or $44/yr adult.</span>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <strong>Match with a Team</strong>
+          <span>Our coordinator places you with players at your level.</span>
+        </div>
+        <div class="step-box">
+          <span class="step-num">4</span>
+          <strong>Hit the Courts!</strong>
+          <span>Confirm your team # in TennisLink and play at RTC or local parks.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CLEAN FOOTER -->
+  <footer class="site-footer">
+    <div><strong>Coosa Valley Tennis Association</strong> · 501(c)(3) USTA Community Tennis Association · Rome, GA</div>
+    <div class="footer-links">
+      <button class="util-link" type="button" data-goto="leagues">Leagues</button>
+      <button class="util-link" type="button" data-goto="ratings">Ratings</button>
+      <button class="util-link" type="button" data-goto="tournaments">Tournaments</button>
+      <a class="util-link" href="https://tennislink.usta.com" target="_blank" rel="noopener">USTA TennisLink</a>
+      <a class="util-link" href="https://ustageorgia.com" target="_blank" rel="noopener">USTA Georgia</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // --- Interactive Data ---
+  const calendarEvents = [
+    { date: "Dec 12", name: "Fall JTT State Qualifier", type: "tournament", tag: "Junior", pill: "pill-usta", detail: "Rome Tennis Center Downtown & Lawrence Preserve · 10U–18U · Winner advances to 2027 JTT State in Rome." },
+    { date: "Jan 18", name: "18 & Over Captain Registration", type: "league", tag: "USTA", pill: "pill-usta", detail: "Spring 18 & Over team registration deadline on TennisLink. Contact Sarah Cargle for team placement." },
+    { date: "Feb 9", name: "18 & Over Adult League Starts", type: "league", tag: "USTA", pill: "pill-usta", detail: "Feb 9 – Mar 28 · Mon (W 2.5/3.5), Tue (M/W 3.0/4.0), Thu (M 3.5 & All 4.5) · 6:30 PM." },
+    { date: "Feb 16", name: "Tennis 101 / Apprentice (RTC)", type: "beginner", tag: "Beginner", pill: "pill-beginner", detail: "4-week rolling beginner sessions · Wed 6:00–7:30 PM at Rome Tennis Center · $60 all-inclusive." },
+    { date: "Mar 22", name: "55 & Over Weekend League", type: "league", tag: "USTA", pill: "pill-usta", detail: "Mar 22 – May 10 · Weekend matches across Rome facilities." },
+    { date: "Mar 27", name: "40+ Mixed League Tournament", type: "tournament", tag: "USTA", pill: "pill-usta", detail: "Mar 27–29 · 3-day local tournament format at Rome Tennis Center at Berry College." },
+    { date: "Mar 31", name: "40 & Over Adult League", type: "league", tag: "USTA", pill: "pill-usta", detail: "Mar 31 – Apr 30 · Monday evenings at 6:30 PM." },
+    { date: "Apr 2", name: "Beverage South Social League", type: "social", tag: "Social", pill: "pill-social", detail: "Apr 2 – May 1 · Thursdays · Fun, relaxed doubles with NO NTRP rating impact!" },
+    { date: "Apr 6", name: "18 & Over Mixed Doubles", type: "league", tag: "USTA", pill: "pill-usta", detail: "Apr 6 – May 22 · Tuesday evenings at 6:30 PM." },
+    { date: "May 26", name: "18 & Over Combo League", type: "league", tag: "USTA", pill: "pill-usta", detail: "Summer Combo Doubles · Great bridge season with combined partner ratings." }
+  ];
+
+  const leaguesData = [
+    { name: "18 & Over Adult League", dates: "Feb 9 – Mar 28", days: "Mon (W 2.5/3.5) · Tue (3.0/4.0) · Thu (M 3.5, 4.5)", cat: "usta", status: "open", statusLabel: "Registering" },
+    { name: "55 & Over Adult League", dates: "Mar 22 – May 10", days: "Weekends", cat: "usta", status: "open", statusLabel: "Registering" },
+    { name: "40 & Over Adult League", dates: "Mar 31 – Apr 30", days: "Mondays · 6:30 PM", cat: "usta", status: "soon", statusLabel: "Opens Feb" },
+    { name: "Ladies Day Spring League", dates: "Starts Apr 1", days: "Weekday Mornings", cat: "morning", status: "open", statusLabel: "Interest Open" },
+    { name: "Beverage South Social League", dates: "Apr 2 – May 1", days: "Thursdays · No Rating Impact", cat: "flex", status: "open", statusLabel: "Open to All" },
+    { name: "River City Bank Singles & Doubles Flex", dates: "Spring & Fall", days: "Flexible (Self-Scheduled)", cat: "flex", status: "open", statusLabel: "Rolling Signups" },
+    { name: "18 & Over Mixed Doubles", dates: "Apr 6 – May 22", days: "Tuesdays · 6:30 PM", cat: "usta", status: "soon", statusLabel: "Opens Mar" },
+    { name: "18 & Over Combo Doubles", dates: "Starts May 26", days: "Weeknights · 6:30 PM", cat: "usta", status: "soon", statusLabel: "Opens Apr" }
+  ];
+
+  const playersData = [
+    { name: "Carter, Megan", city: "Rome, GA", div: "Women", rating: "3.5", type: "C", low40: false },
+    { name: "Dawson, Grant", city: "Armuchee, GA", div: "Men", rating: "4.0", type: "C", low40: true },
+    { name: "Patel, Priya", city: "Rome, GA", div: "Women", rating: "4.0", type: "C", low40: false },
+    { name: "Henderson, Cole", city: "Cedartown, GA", div: "Men", rating: "4.5", type: "C", low40: false },
+    { name: "Brooks, Hannah", city: "Silver Creek, GA", div: "Women", rating: "3.0", type: "C", low40: false },
+    { name: "Miller, Trevor", city: "Rome, GA", div: "Men", rating: "4.0", type: "C", low40: true },
+    { name: "Alvarez, Sofia", city: "Rockmart, GA", div: "Women", rating: "3.5", type: "S", low40: false },
+    { name: "Reynolds, Blake", city: "Summerville, GA", div: "Men", rating: "3.5", type: "C", low40: false },
+    { name: "Whitaker, Claire", city: "Rome, GA", div: "Women", rating: "4.0", type: "A", low40: true },
+    { name: "Nguyen, Kevin", city: "Rome, GA", div: "Men", rating: "4.5", type: "C", low40: false }
+  ];
+
+  const tournamentsData = [
+    { title: "Fall Junior Team Tennis Qualifier", date: "Dec 12–13", venue: "RTC Downtown & Lawrence Preserve", cat: "junior", badge: "Junior / USTA", pill: "pill-usta", desc: "10U–18U Beginner, Intermediate & Advanced divisions. Winning teams qualify for 2027 JTT State in Rome." },
+    { title: "40 & Over Mixed League Tournament", date: "Mar 27–29", venue: "Rome Tennis Center at Berry College", cat: "usta", badge: "USTA Local", pill: "pill-usta", desc: "3-day weekend mixed doubles tournament format—ideal if you can't commit to a 7-week evening league." },
+    { title: "High School Fundraising Tournament", date: "Spring 2027", venue: "Rome Tennis Center at Berry College", cat: "charity", badge: "Charity", pill: "pill-social", desc: "Community doubles event supporting Floyd, Polk & Chattooga County high school tennis programs." },
+    { title: "Rally for a Cure Charity Mixer", date: "October", venue: "Rome Downtown Racquets Center", cat: "charity", badge: "Charity / Social", pill: "pill-social", desc: "Annual rotating-partner social mixer raising funds for local breast cancer awareness and support." }
+  ];
+
+  // --- Tab Navigation ---
+  function switchTab(tabId) {
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.view-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'view-' + tabId);
+    });
+  }
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => {
+      switchTab(el.dataset.goto);
+      if (el.dataset.scroll === 'captains') {
+        const box = document.getElementById('captainsBox');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  });
+
+  // --- Court Status Rain Toggle Demo ---
+  let rainActive = false;
+  const courtBtn = document.getElementById('courtStatusBtn');
+  const courtText = document.getElementById('courtStatusText');
+  const rainBanner = document.getElementById('rainBanner');
+
+  function setRainState(isDelay) {
+    rainActive = isDelay;
+    courtBtn.classList.toggle('delay', rainActive);
+    courtText.textContent = rainActive ? 'Weather Delay: 45 min' : 'RTC & Local Courts: OPEN';
+    rainBanner.classList.toggle('visible', rainActive);
+  }
+  courtBtn.addEventListener('click', () => setRainState(!rainActive));
+  document.getElementById('dismissAlertBtn').addEventListener('click', () => setRainState(false));
+
+  // --- Render Unified Calendar ---
+  let currentCalFilter = 'all';
+  function renderCalendar() {
+    const list = document.getElementById('calList');
+    const items = calendarEvents.filter(ev => currentCalFilter === 'all' || ev.type === currentCalFilter);
+    list.innerHTML = items.map((ev, idx) => `
+      <li class="cal-item" data-idx="${idx}">
+        <button class="cal-row" type="button">
+          <span class="cal-date">${ev.date}</span>
+          <span class="cal-name">${ev.name}</span>
+          <span class="pill ${ev.pill}">${ev.tag}</span>
+        </button>
+        <div class="cal-detail">${ev.detail}</div>
+      </li>
+    `).join('');
+
+    list.querySelectorAll('.cal-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const parent = row.closest('.cal-item');
+        const wasOpen = parent.classList.contains('expanded');
+        list.querySelectorAll('.cal-item').forEach(i => i.classList.remove('expanded'));
+        if (!wasOpen) parent.classList.add('expanded');
+      });
+    });
+  }
+
+  document.querySelectorAll('#calFilters .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#calFilters .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentCalFilter = chip.dataset.cal;
+      renderCalendar();
+    });
+  });
+
+  // --- Render Leagues Table ---
+  let currentLeagueFilter = 'all';
+  function renderLeagues() {
+    const tbody = document.getElementById('leagueTableBody');
+    const filtered = leaguesData.filter(l => {
+      if (currentLeagueFilter === 'all') return true;
+      if (currentLeagueFilter === 'open') return l.status === 'open';
+      return l.cat === currentLeagueFilter;
+    });
+    tbody.innerHTML = filtered.map(l => `
+      <tr>
+        <td><strong>${l.name}</strong></td>
+        <td style="white-space:nowrap;">${l.dates}</td>
+        <td>${l.days}</td>
+        <td><span class="pill ${l.status === 'open' ? 'pill-open' : 'pill-soon'}">${l.statusLabel}</span></td>
+        <td><button class="btn btn-ghost btn-sm" type="button" onclick="this.textContent='Interest Sent ✓'; this.disabled=true;">Join / Interest</button></td>
+      </tr>
+    `).join('');
+  }
+  document.querySelectorAll('#leagueFilters .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#leagueFilters .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentLeagueFilter = chip.dataset.lfilter;
+      renderLeagues();
+    });
+  });
+
+  // --- Render Ratings Lookup ---
+  let currentLevel = 'all';
+  const searchInput = document.getElementById('playerSearch');
+  function renderRatings() {
+    const q = searchInput.value.trim().toLowerCase();
+    const filtered = playersData.filter(p => {
+      const matchesName = !q || p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q);
+      const matchesLevel =
+        currentLevel === 'all' ? true :
+        currentLevel === '4.0-low' ? p.low40 :
+        p.rating === currentLevel;
+      return matchesName && matchesLevel;
+    });
+    const tbody = document.getElementById('ratingsTableBody');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:16px;">No matching players in sample directory.</td></tr>`;
+    } else {
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.city}</td>
+          <td>${p.div}</td>
+          <td>
+            <span class="rating-badge">${p.rating}</span>
+            ${p.low40 ? '<span class="low-tag">4.0 Low</span>' : ''}
+          </td>
+          <td>${p.type === 'C' ? 'Computer (C)' : p.type === 'S' ? 'Self (S)' : 'Appeal (A)'}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('ratingsCount').textContent = `Showing ${filtered.length} of ${playersData.length} sample CVTA players`;
+  }
+  searchInput.addEventListener('input', renderRatings);
+  document.querySelectorAll('#levelFilters .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#levelFilters .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentLevel = chip.dataset.level;
+      renderRatings();
+    });
+  });
+
+  // --- Render Tournaments ---
+  let currentTournFilter = 'all';
+  function renderTournaments() {
+    const grid = document.getElementById('tournGrid');
+    const items = tournamentsData.filter(t => currentTournFilter === 'all' || t.cat === currentTournFilter);
+    grid.innerHTML = items.map(t => `
+      <div class="tourn-card">
+        <div class="tourn-top">
+          <span class="cal-date">${t.date}</span>
+          <span class="pill ${t.pill}">${t.badge}</span>
+        </div>
+        <h4>${t.title}</h4>
+        <div class="tourn-meta">📍 ${t.venue}</div>
+        <p class="news-body" style="margin:0;">${t.desc}</p>
+        <div style="margin-top:4px;">
+          <button class="btn btn-ghost btn-sm" type="button" onclick="this.textContent='Details Requested ✓'; this.disabled=true;">Register / Details</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.querySelectorAll('#tournFilters .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#tournFilters .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentTournFilter = chip.dataset.tfilter;
+      renderTournaments();
+    });
+  });
+
+  // --- Forms Demo ---
+  document.getElementById('subscribeForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = document.getElementById('subscribeInput').value.trim();
+    const fb = document.getElementById('subFeedback');
+    if (!val) {
+      fb.textContent = 'Enter an email or phone number to test signup.';
+      return;
+    }
+    fb.textContent = `Subscribed "${val}" to CVTA updates (demo).`;
+    document.getElementById('subscribeInput').value = '';
+  });
+
+  document.getElementById('registerDemoBtn').addEventListener('click', () => {
+    document.getElementById('regFeedback').textContent = 'Registration modal / JotForm or Serve Tennis link opens here (demo).';
+  });
+
+  // Initialize
+  renderCalendar();
+  renderLeagues();
+  renderRatings();
+  renderTournaments();
+</script>
+</body>
+</html>
